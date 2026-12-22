@@ -6,6 +6,7 @@ import { clothFor, hash, inkOn } from "@/lib/color";
 import AddSheet from "./AddSheet";
 import BookSheet from "./BookSheet";
 import Cover from "./Cover";
+import Wrapped from "./Wrapped";
 
 async function call<T>(url: string, method = "GET", body?: unknown): Promise<T> {
   const response = await fetch(url, {
@@ -27,6 +28,7 @@ export default function Library({ initial }: { initial: Book[] }) {
   const [filter, setFilter] = useState<Status | "all">("all");
   const [openId, setOpenId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [wrapped, setWrapped] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pending = useRef(0);
   const version = useRef(0);
@@ -133,7 +135,10 @@ export default function Library({ initial }: { initial: Book[] }) {
             {number.format(pages)} pages tournées
           </p>
         </div>
-        <button className="primary add" onClick={() => setAdding(true)}>Ajouter un livre</button>
+        <div className="cta">
+          {year !== null && read.length > 0 && <button className="secondary" onClick={() => setWrapped(true)}>Wrapped {year}</button>}
+          <button className="primary add" onClick={() => setAdding(true)}>Ajouter un livre</button>
+        </div>
       </header>
 
       <nav className="tools" aria-label="Affichage">
@@ -182,6 +187,7 @@ export default function Library({ initial }: { initial: Book[] }) {
 
       <footer><form action={logout}><button>Se déconnecter</button></form></footer>
 
+      {wrapped && year !== null && <Wrapped books={books} year={year} onClose={() => setWrapped(false)} />}
       {adding && <AddSheet books={books} onAdd={add} onClose={() => setAdding(false)} />}
       {open && (
         <BookSheet

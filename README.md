@@ -40,5 +40,6 @@ Toute variable ajoutée ou modifiée ne s'applique qu'après un **Redeploy**.
 
 ## À savoir
 
+- Le livre du mois vient de `lib/picks.ts`, rempli jusqu'à décembre 2027. Ajouter une ligne par mois pour continuer.
 - Changer `APP_PASSWORD` puis redéployer déconnecte tous les appareils.
 - Sur téléphone, « Ajouter à l'écran d'accueil » installe l'app en plein écran.

@@ -6,6 +6,7 @@ import { clothFor, hash, inkOn } from "@/lib/color";
 import AddSheet from "./AddSheet";
 import BookSheet from "./BookSheet";
 import Cover from "./Cover";
+import MonthPick from "./MonthPick";
 import Wrapped from "./Wrapped";
 
 async function call<T>(url: string, method = "GET", body?: unknown): Promise<T> {
@@ -85,9 +86,14 @@ export default function Library({ initial }: { initial: Book[] }) {
     );
   }
 
-  async function add(input: BookInput) {
+  async function save(input: BookInput) {
     const book = await write(() => call<Book>("/api/books", "POST", input));
     setBooks((all) => [...all, book]);
+    return book;
+  }
+
+  async function add(input: BookInput) {
+    const book = await save(input);
     setFilter("all");
     setYear(null);
     setAdding(false);
@@ -140,6 +146,8 @@ export default function Library({ initial }: { initial: Book[] }) {
           <button className="primary add" onClick={() => setAdding(true)}>Ajouter un livre</button>
         </div>
       </header>
+
+      <MonthPick books={books} onAdd={save} />
 
       <nav className="tools" aria-label="Affichage">
         <div className="filters">

@@ -54,6 +54,15 @@ body > * { max-width: 1240px; margin-inline: auto; }
 .error { margin-top: 16px; padding: 10px 14px; border-radius: 6px; background: var(--red); color: #fff3e2; }
 .empty { padding: 72px 0; color: var(--cream-soft); font: italic 1.2rem var(--font-serif), serif; }
 
+/* Livre du mois */
+.pick { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 22px; align-items: center; margin-top: 30px; padding: 18px 0; border-block: 1px solid var(--wood-light); }
+.pick h2 { font: 600 1.5rem/1.2 var(--font-serif), serif; letter-spacing: -.015em; }
+.pick p { color: var(--cream-soft); }
+.pick .why { margin-top: 6px; max-width: 56ch; color: var(--paper); }
+.pick .secondary, .pick .kept { margin-top: 12px; }
+.pick .kept { color: var(--lamp); font-weight: 600; }
+.pick .secondary:disabled { opacity: .6; }
+
 /* Piles */
 .shelves { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-top: 8px; }
 .pile { display: flex; flex-direction: column; justify-content: end; padding-top: 44px; }
